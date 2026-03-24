@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Companies &amp; Services — THE HELLO LLC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;600;700&family=Outfit:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+/* ── Variables ── */
+:root{
+  --cy:#00e5ff;
+  --mag:#FF00FF;
+  --yel:#F2FF00;
+  --dk:#08081a;
+  --g4:#adb5bd;
+  --g6:#6c757d;
+  --radius:18px;
+}
+
+/* ── Reset ── */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Outfit',sans-serif;
+  background:var(--dk);
+  color:#fff;
+  overflow-x:hidden;
+  line-height:1.6;
+}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+
+/* ── Utilities ── */
+.container{width:90%;max-width:1200px;margin:0 auto}
+.ey{
+  font-family:'IBM Plex Sans Condensed',sans-serif;
+  font-size:11px;
+  letter-spacing:6px;
+  color:var(--yel);
+  font-weight:700;
+  text-transform:uppercase;
+  margin-bottom:20px;
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;width:100%;z-index:1000;
+  padding:18px 0;
+  background:rgba(8,8,26,.85);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(255,255,255,.04);
+}
+nav .container{display:flex;align-items:center;justify-content:space-between}
+.nav-brand{
+  font-weight:900;font-size:18px;letter-spacing:2px;
+  background:linear-gradient(135deg,var(--cy),var(--mag));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.nav-link{
+  font-size:13px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--g4);font-weight:600;
+  transition:color .3s;
+}
+.nav-link:hover{color:var(--cy)}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;
+  padding:140px 20px 80px;
+  position:relative;
+  overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;
+  width:600px;height:600px;
+  background:radial-gradient(circle,rgba(0,229,255,.08) 0%,transparent 70%);
+  top:-100px;left:-100px;
+  pointer-events:none;
+}
+.hero::after{
+  content:'';position:absolute;
+  width:500px;height:500px;
+  background:radial-gradient(circle,rgba(255,0,255,.06) 0%,transparent 70%);
+  bottom:-80px;right:-80px;
+  pointer-events:none;
+}
+.hero h1{
+  font-size:clamp(36px,7vw,76px);
+  font-weight:900;
+  line-height:.95;
+  margin-bottom:24px;
+  letter-spacing:-1px;
+}
+.hero h1 .accent-cy{color:var(--cy)}
+.hero p.sub{
+  font-size:clamp(16px,2.2vw,22px);
+  color:var(--g4);
+  max-width:640px;
+  margin:0 auto 40px;
+  font-weight:300;
+  line-height:1.5;
+}
+.btn-primary{
+  display:inline-block;
+  padding:16px 48px;
+  border-radius:50px;
+  font-family:'Outfit',sans-serif;
+  font-weight:700;font-size:15px;
+  letter-spacing:3px;text-transform:uppercase;
+  background:linear-gradient(135deg,var(--cy),#00cccc);
+  color:var(--dk);
+  border:none;cursor:pointer;
+  transition:transform .3s,box-shadow .3s;
+}
+.btn-primary:hover{
+  transform:translateY(-3px);
+  box-shadow:0 12px 36px rgba(0,229,255,.3);
+}
+.btn-mag{
+  background:linear-gradient(135deg,var(--mag),#c000cc);
+  color:#fff;
+}
+.btn-mag:hover{
+  box-shadow:0 12px 36px rgba(255,0,255,.3);
+}
+
+/* ── SECTION SHARED ── */
+section{padding:100px 0}
+.section-label{
+  font-family:'IBM Plex Sans Condensed',sans-serif;
+  font-size:11px;letter-spacing:6px;
+  color:var(--yel);font-weight:700;
+  text-transform:uppercase;margin-bottom:16px;
+}
+.section-title{
+  font-size:clamp(28px,4.5vw,52px);
+  font-weight:900;line-height:1.05;
+  margin-bottom:20px;
+}
+.section-sub{
+  color:var(--g4);font-size:17px;
+  max-width:580px;font-weight:300;
+  margin-bottom:60px;
+}
+.section-sub.center,.section-title.center,.section-label.center{
+  text-align:center;margin-left:auto;margin-right:auto;
+}
+
+/* ── TIER CARDS ── */
+.tiers-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:24px;
+}
+.tier-card{
+  border-radius:var(--radius);
+  padding:36px 28px 32px;
+  background:rgba(255,255,255,.02);
+  border:1px solid rgba(255,255,255,.06);
+  transition:all .35s;
+  position:relative;
+  display:flex;flex-direction:column;
+  opacity:0;
+  transform:translateY(40px);
+}
+.tier-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 16px 48px rgba(0,0,0,.4);
+  border-color:rgba(0,229,255,.12);
+}
+.tier-card.popular{
+  border:2px solid var(--mag);
+  box-shadow:0 0 40px rgba(255,0,255,.12);
+  transform:translateY(-8px) scale(1.02);
+  opacity:0;
+}
+.tier-card.popular:hover{
+  transform:translateY(-14px) scale(1.02);
+  box-shadow:0 16px 48px rgba(255,0,255,.25);
+  border-color:var(--mag);
+}
+.badge-popular{
+  position:absolute;top:-14px;left:50%;transform:translateX(-50%);
+  background:var(--mag);
+  color:#fff;font-size:11px;font-weight:700;
+  letter-spacing:3px;text-transform:uppercase;
+  padding:6px 22px;border-radius:50px;
+  white-space:nowrap;
+}
+.tier-name{
+  font-size:22px;font-weight:900;
+  letter-spacing:1px;
+  margin-bottom:2px;
+}
+.tier-subtitle{
+  font-family:'IBM Plex Sans Condensed',sans-serif;
+  font-size:12px;letter-spacing:4px;
+  color:var(--g6);text-transform:uppercase;
+  font-weight:600;margin-bottom:24px;
+}
+.tier-price{
+  font-size:clamp(36px,3.5vw,48px);
+  font-weight:900;
+  color:var(--cy);
+  line-height:1;
+  margin-bottom:4px;
+}
+.tier-price .dollar{font-size:.55em;vertical-align:super;margin-right:2px}
+.tier-price .mo{font-size:.35em;color:var(--g4);font-weight:400;margin-left:4px}
+.tier-setup{
+  font-size:14px;color:var(--g4);
+  margin-bottom:20px;font-weight:300;
+}
+.tier-replaces{
+  font-size:14px;font-weight:700;
+  color:#fff;margin-bottom:20px;
+  padding-bottom:16px;
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.tier-replaces span{color:var(--yel)}
+.tier-features{flex:1}
+.tier-features li{
+  font-size:13.5px;color:var(--g4);
+  padding:6px 0 6px 20px;
+  position:relative;
+  line-height:1.45;
+}
+.tier-features li::before{
+  content:'✦';position:absolute;left:0;
+  color:var(--cy);font-size:10px;top:8px;
+}
+.popular .tier-features li::before{color:var(--mag)}
+
+/* ── WHY SECTION ── */
+.why-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:24px;
+}
+.why-card{
+  border-radius:var(--radius);
+  padding:32px 24px;
+  background:rgba(255,255,255,.02);
+  border:1px solid rgba(255,255,255,.04);
+  transition:all .35s;
+  opacity:0;
+  transform:translateY(30px);
+}
+.why-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 16px 48px rgba(0,0,0,.4);
+  border-color:rgba(0,229,255,.12);
+}
+.why-icon{
+  font-size:28px;margin-bottom:16px;
+  width:52px;height:52px;
+  display:flex;align-items:center;justify-content:center;
+  border-radius:14px;
+  background:rgba(0,229,255,.08);
+}
+.why-card h3{
+  font-size:17px;font-weight:700;
+  margin-bottom:10px;
+}
+.why-card p{
+  font-size:14px;color:var(--g4);
+  line-height:1.55;font-weight:300;
+}
+
+/* ── CTA FOOTER ── */
+.cta-footer{
+  text-align:center;
+  padding:100px 0 120px;
+  position:relative;
+}
+.cta-footer::before{
+  content:'';position:absolute;
+  width:700px;height:700px;
+  background:radial-gradient(circle,rgba(255,0,255,.06) 0%,transparent 70%);
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  pointer-events:none;
+}
+.cta-footer h2{
+  font-size:clamp(32px,5vw,58px);
+  font-weight:900;line-height:1;
+  margin-bottom:24px;
+  position:relative;
+}
+.cta-footer .yes-text{
+  background:linear-gradient(135deg,var(--yel),var(--cy));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+  font-style:italic;
+}
+.cta-footer p{
+  color:var(--g4);font-size:18px;
+  margin-bottom:40px;font-weight:300;
+  position:relative;
+}
+
+/* ── FOOTER ── */
+footer{
+  padding:40px 0;
+  border-top:1px solid rgba(255,255,255,.04);
+  text-align:center;
+}
+footer p{
+  font-size:13px;color:var(--g6);
+  letter-spacing:1px;
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .tiers-grid{grid-template-columns:repeat(2,1fr)}
+  .why-grid{grid-template-columns:repeat(2,1fr)}
+  .tier-card.popular{transform:translateY(0) scale(1)}
+  .tier-card.popular:hover{transform:translateY(-6px) scale(1)}
+}
+@media(max-width:640px){
+  .tiers-grid{grid-template-columns:1fr}
+  .why-grid{grid-template-columns:1fr}
+  section{padding:70px 0}
+  .hero{padding:120px 20px 60px}
+  .tier-card{padding:28px 22px 26px}
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="container">
+    <a href="https://thehellollc.com" class="nav-brand">THE HELLO LLC</a>
+    <a href="#tiers" class="nav-link">Services</a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="container">
+    <p class="ey">The Hello LLC — Companies</p>
+    <h1>SMART SYSTEMS<br><span class="accent-cy">FOR COMPANIES</span></h1>
+    <p class="sub">AI-Powered Infrastructure That Replaces Complexity With Clarity</p>
+    <a href="#cta" class="btn-primary">LET'S TALK</a>
+  </div>
+</section>
+
+<!-- ── TIER CARDS ── -->
+<section id="tiers">
+  <div class="container">
+    <p class="section-label center">Service Tiers</p>
+    <h2 class="section-title center">Choose Your Operating System</h2>
+    <p class="section-sub center">Every tier is a full AI-powered infrastructure — not a list of tools, but a system that replaces roles and runs 24/7.</p>
+
+    <div class="tiers-grid">
+
+      <!-- STARTER -->
+      <div class="tier-card" data-tier>
+        <div class="tier-name">STARTER</div>
+        <div class="tier-subtitle">AI Foundation</div>
+        <div class="tier-price"><span class="dollar">$</span><span class="price-num" data-price="997">997</span><span class="mo">/mo</span></div>
+        <div class="tier-setup"><span class="setup-num" data-setup="4500">$4,500</span> setup</div>
+        <div class="tier-replaces">Replaces: <span>Receptionist + Lead Coordinator</span></div>
+        <ul class="tier-features">
+          <li>AI Employee (handles leads, bookings, follow-ups 24/7)</li>
+          <li>Smart CRM + Pipeline Setup</li>
+          <li>Booking System</li>
+          <li>Automated Follow-Up Sequences</li>
+          <li>Full Website &amp; Smartpage — Storefront</li>
+          <li>Social Media Marketing — Gold Package: 12 static posts/mo on 2 platforms</li>
+          <li>Marketing / Strategy meeting once a month</li>
+          <li>Dashboard &amp; Analytics</li>
+        </ul>
+      </div>
+
+      <!-- ENGINE -->
+      <div class="tier-card popular" data-tier>
+        <span class="badge-popular">MOST POPULAR</span>
+        <div class="tier-name">ENGINE</div>
+        <div class="tier-subtitle">AI Operations</div>
+        <div class="tier-price"><span class="dollar">$</span><span class="price-num" data-price="1497">1,497</span><span class="mo">/mo</span></div>
+        <div class="tier-setup"><span class="setup-num" data-setup="8500">$8,500</span> setup</div>
+        <div class="tier-replaces">Replaces: <span>Admin Asst. + Marketing Coordinator</span></div>
+        <ul class="tier-features">
+          <li>Everything in Starter plus:</li>
+          <li>More AI Agents</li>
+          <li>Membership Setup &amp; Automation System</li>
+          <li>Funnel Pages 1/mo</li>
+          <li>Social Media Marketing — Premier Package: 16 static posts/mo on 3 platforms</li>
+          <li>Advanced Workflow Automations</li>
+          <li>(2) Marketing / Strategy meetings a month</li>
+          <li>Dashboard &amp; Analytics</li>
+        </ul>
+      </div>
+
+      <!-- GROWTH -->
+      <div class="tier-card" data-tier>
+        <div class="tier-name">GROWTH</div>
+        <div class="tier-subtitle">AI Growth OS</div>
+        <div class="tier-price"><span class="dollar">$</span><span class="price-num" data-price="2497">2,497</span><span class="mo">/mo</span></div>
+        <div class="tier-setup"><span class="setup-num" data-setup="12500">$12,500</span> setup</div>
+        <div class="tier-replaces">Replaces: <span>Marketing Team + Sales Coordinator</span></div>
+        <ul class="tier-features">
+          <li>Everything in Engine plus:</li>
+          <li>Access to all AI Agents</li>
+          <li>Review System Setup and Automation</li>
+          <li>SEO Content Engine</li>
+          <li>Social Media Marketing — Elite Package: 20 static posts/mo on 5 platforms</li>
+          <li>Advanced Workflow Automations</li>
+          <li>(3) Marketing / Strategy meetings a month</li>
+          <li>Dashboard &amp; Analytics</li>
+        </ul>
+      </div>
+
+      <!-- ECOSYSTEM -->
+      <div class="tier-card" data-tier>
+        <div class="tier-name">ECOSYSTEM</div>
+        <div class="tier-subtitle">AI Managed Empire</div>
+        <div class="tier-price"><span class="dollar">$</span><span class="price-num" data-price="3997">3,997</span><span class="mo">/mo</span></div>
+        <div class="tier-setup"><span class="setup-num" data-setup="16500">$16,500</span> setup</div>
+        <div class="tier-replaces">Replaces: <span>Marketing Dept. + Operations Staff</span></div>
+        <ul class="tier-features">
+          <li>Everything in Growth plus:</li>
+          <li>Full Digital Infrastructure Buildout</li>
+          <li>Custom AI Agents &amp; Integrations</li>
+          <li>Social Media Marketing — Platinum Package: 24 static posts/mo on 7 platforms</li>
+          <li>Advanced Workflow Automations</li>
+          <li>Dedicated Account Manager</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── WHY THE HELLO LLC ── -->
+<section id="why">
+  <div class="container">
+    <p class="section-label center">Why Us</p>
+    <h2 class="section-title center">Why THE HELLO LLC?</h2>
+    <p class="section-sub center">We don't sell software. We replace complexity with systems that run while you sleep.</p>
+
+    <div class="why-grid">
+      <div class="why-card" data-why>
+        <div class="why-icon">⚡</div>
+        <h3>AI That Works 24/7</h3>
+        <p>Your AI employees never call in sick. They handle leads, follow-ups, and bookings around the clock — no breaks, no missed opportunities.</p>
+      </div>
+      <div class="why-card" data-why>
+        <div class="why-icon">🔁</div>
+        <h3>Replace Roles, Not People</h3>
+        <p>Each tier replaces costly staff functions with intelligent automation — so your team focuses on growth, not grunt work.</p>
+      </div>
+      <div class="why-card" data-why>
+        <div class="why-icon">📈</div>
+        <h3>Built to Scale</h3>
+        <p>Start with the foundation and grow into a full ecosystem. Every tier stacks seamlessly — no migrations, no rebuilds.</p>
+      </div>
+      <div class="why-card" data-why>
+        <div class="why-icon">🎯</div>
+        <h3>Strategy Included</h3>
+        <p>Every plan comes with dedicated strategy sessions. We don't just build your system — we help you win with it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA FOOTER ── -->
+<section class="cta-footer" id="cta">
+  <div class="container">
+    <h2>Ready to say <span class="yes-text">YES</span>?</h2>
+    <p>Let's build the system your company actually needs.</p>
+    <a href="mailto:hello@thehellollc.com" class="btn-primary btn-mag">LET'S TALK</a>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="container">
+    <p>&copy; 2026 THE HELLO LLC. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- ── GSAP + ScrollTrigger ── -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+/* ── Hero entrance ── */
+gsap.from('.hero .ey',{opacity:0,y:20,duration:.8,delay:.2});
+gsap.from('.hero h1',{opacity:0,y:30,duration:.9,delay:.4});
+gsap.from('.hero .sub',{opacity:0,y:20,duration:.8,delay:.65});
+gsap.from('.hero .btn-primary',{opacity:0,y:20,duration:.8,delay:.85});
+
+/* ── Staggered tier card reveals ── */
+ScrollTrigger.batch('[data-tier]',{
+  onEnter:function(batch){
+    gsap.to(batch,{
+      opacity:1,y:0,
+      duration:.7,
+      stagger:.15,
+      ease:'power3.out',
+      overwrite:true
+    });
+  },
+  start:'top 85%'
+});
+
+/* ── Why cards fade in ── */
+ScrollTrigger.batch('[data-why]',{
+  onEnter:function(batch){
+    gsap.to(batch,{
+      opacity:1,y:0,
+      duration:.6,
+      stagger:.12,
+      ease:'power2.out',
+      overwrite:true
+    });
+  },
+  start:'top 85%'
+});
+
+/* ── Section labels & titles slide in ── */
+gsap.utils.toArray('.section-label, .section-title, .section-sub').forEach(function(el){
+  gsap.from(el,{
+    scrollTrigger:{trigger:el,start:'top 88%'},
+    opacity:0,y:24,duration:.7,ease:'power2.out'
+  });
+});
+
+/* ── CTA footer ── */
+gsap.from('.cta-footer h2',{
+  scrollTrigger:{trigger:'.cta-footer',start:'top 80%'},
+  opacity:0,y:30,duration:.8
+});
+gsap.from('.cta-footer p',{
+  scrollTrigger:{trigger:'.cta-footer',start:'top 80%'},
+  opacity:0,y:20,duration:.8,delay:.2
+});
+gsap.from('.cta-footer .btn-primary',{
+  scrollTrigger:{trigger:'.cta-footer',start:'top 80%'},
+  opacity:0,y:20,duration:.8,delay:.4
+});
+
+/* ── Price counter animation ── */
+function animateCounter(el){
+  var target=parseInt(el.getAttribute('data-price')||el.getAttribute('data-setup'),10);
+  if(!target)return;
+  var isSetup=el.hasAttribute('data-setup');
+  var obj={val:0};
+  gsap.to(obj,{
+    val:target,
+    duration:1.6,
+    ease:'power2.out',
+    onUpdate:function(){
+      var v=Math.round(obj.val);
+      if(isSetup){
+        el.textContent='$'+v.toLocaleString();
+      }else{
+        el.textContent=v.toLocaleString();
+      }
+    }
+  });
+}
+
+ScrollTrigger.batch('.price-num, .setup-num',{
+  onEnter:function(batch){
+    batch.forEach(function(el){
+      if(!el.dataset.counted){
+        el.dataset.counted='1';
+        animateCounter(el);
+      }
+    });
+  },
+  start:'top 85%'
+});
+</script>
+</body>
+</html>
